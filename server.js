@@ -17,8 +17,8 @@ const readJson = (req) => new Promise((res) => {
 
 http.createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
-  if (req.method === "GET" && req.url === "/health") {
-    return res.end(JSON.stringify({ ok: true, count: online.size }));
+  if ((req.method === "GET" || req.method === "HEAD") && (req.url === "/health" || req.url === "/")) {
+    return res.end(req.method === "HEAD" ? undefined : JSON.stringify({ ok: true, count: online.size }));
   }
   if (req.method === "POST" && req.url === "/heartbeat") {
     const { uuid } = await readJson(req);
